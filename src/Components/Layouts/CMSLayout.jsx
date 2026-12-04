@@ -3,10 +3,12 @@ import { Outlet } from 'react-router'
 import Sidebar from '../Common/Sidebar'
 import AuthProvider from '../../context/AuthProvider'
 import { Toaster } from 'sonner'
+import { TooltipProvider } from '../Templates/Dashboard/common/Tooltip/Tooltip'
 
 function CMSLayout() {
     return (
         <AuthProvider>
+            <TooltipProvider>
             <Toaster position="top-right" richColors toastOptions={{
                 style: {
                     fontFamily: "IRANSansX",
@@ -18,6 +20,7 @@ function CMSLayout() {
                     <Outlet />
                 </section>
             </main>
+            </TooltipProvider>
         </AuthProvider>
     )
 }
