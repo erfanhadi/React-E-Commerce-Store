@@ -19,7 +19,7 @@ const Buttons = () => {
       {
         isLoading ? (
           <span className="text-[#2A2D53] border rounded-2xl">در حال بارگذاری</span>
-        ) : user ? <Link to="/profile" className="bg-[#2A2D53]">پنل کاربری</Link> : (
+        ) : user ? <Link to="/dashboard/moderator/home" className="bg-[#2A2D53]">پنل کاربری</Link> : (
           <Link to="/auth" className="bg-[#2A2D53]">
             ورود | ثبت نام
           </Link>
