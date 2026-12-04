@@ -12,12 +12,16 @@ import { BiPlus } from "react-icons/bi";
 import { useState } from "react";
 import ProductDrawer from "../../../common/ProductDrawer";
 import { useProducts } from "../../../../../../lib/Hooks/useProducts";
+import { formatPrice, getDisplayPrice } from "../../../../../../lib/helpers/price";
+import { FaUsers } from "react-icons/fa6";
+import Tooltip from "../../../common/Tooltip/Tooltip";
 
 const ModeratorProductsTable = () => {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
 
-  const { products,pagination,page, setPage, isLoading, error } = useProducts();
+  const { products, pagination, page, setPage, isLoading, error } =
+    useProducts();
 
   return (
     <>
@@ -41,25 +45,73 @@ const ModeratorProductsTable = () => {
           <TableRow>
             <TableCell>شناسه</TableCell>
             <TableCell> محصول</TableCell>
-            <TableCell>فروشگاه</TableCell>
+            {/* <TableCell>فروشگاه</TableCell> */}
             <TableCell>قیمت</TableCell>
-            <TableCell>وضعیت</TableCell>
-            <TableCell>مدیریت</TableCell>
+            {/* <TableCell>وضعیت</TableCell> */}
+            {/* <TableCell>مدیریت</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody className={"text-zinc-600 *:h-16! font-medium text-xs!"}>
-          <TableRow>
-            <TableCell>{crypto.randomUUID().slice(0, 12)}...</TableCell>
-            <TableCell className="flex items-center gap-4 text-xs font-medium">
-              <img
-                src={locateImagePath("product-1.jpg")}
-                className="size-10"
+          {isLoading && (
+            <TableRow>
+              <TableCell colSpan={3} className="text-center text-zinc-500">
+                درحال بارگذاری...
+              </TableCell>
+            </TableRow>
+          )}
+
+          {!isLoading && error && (
+            <TableRow>
+              <TableCell colSpan={3} className="text-center text-red-500">
+                {error.message || "خطا در بارگذاری محصولات"}
+              </TableCell>
+            </TableRow>
+          )}
+
+          {!isLoading && !error && products?.length === 0 && (
+            <TableRow>
+              <TableCell colSpan={3} className="text-center text-zinc-500">
+                محصولی ثبت نشده.
+              </TableCell>
+            </TableRow>
+          )}
+
+          {!isLoading && !error && products?.length > 0 && products.map((product) => {
+            const { price, hasMultipleSellers } = getDisplayPrice(product.sellers);
+
+            return (
+              <TableRow key={product._id}>
+                <TableCell>{product.shortIdentifier}</TableCell>
+                <TableCell className="flex items-center gap-4 text-xs font-medium">
+                  {/* <img
+                  src={locateImagePath("product-1.jpg")}
+                  className="size-10"
                 alt=""
-              />
-              <span className="line-clamp-1">
-                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با
-              </span>
-            </TableCell>
+              /> */}
+                  <span className="line-clamp-1">
+                    {product.name}
+                  </span>
+                </TableCell>
+                <TableCell>
+                  {
+                    hasMultipleSellers && (
+                      <Tooltip content={"این محصول بیش از یک فروشنده دارد"} side={"right"}>
+                        <span className="flex items-center gap-1 text-xs text-zinc-500">
+                          <FaUsers className="text-green-500 cursor-pointer text-xl" />
+                        </span>
+                      </Tooltip>
+                    )
+                  }
+                  <span className="font-bold">
+                    {formatPrice(price)}
+                  </span>
+                  <span className="text-sm px-1 text-zinc-600">تومان</span>
+                </TableCell>
+              </TableRow>
+            )
+          })}
+
+          {/* <TableRow>
             <TableCell>
               <Link
                 to="/moderator/seller/shopName"
@@ -69,21 +121,14 @@ const ModeratorProductsTable = () => {
                 <span>شاپینو</span>
               </Link>
             </TableCell>
-            <TableCell>
-              <span className="font-bold">
-                {Number(49_750_000).toLocaleString("fa-IR")}
-              </span>
-              <span className="text-sm px-1 text-zinc-600">تومان</span>
-            </TableCell>
+
             <TableCell className="flex items-center gap-2">
               <p className="size-2  bg-green-500 rounded-xs"></p>
 
               <span>منتشر شده</span>
             </TableCell>
-            <TableCell>
-              {/* <ManageProductDropdown /> */}
-            </TableCell>
-          </TableRow>
+            <TableCell><ManageProductDropdown /></TableCell>
+          </TableRow> */}
         </TableBody>
       </Table>
 
