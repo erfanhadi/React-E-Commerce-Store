@@ -62,7 +62,7 @@ const ProductDrawer = ({
       toast.success("محصول با موفقیت ایجاد شد");
       onToggle();
     } catch (error) {
-      setError(error.response?.data?.messege || "خطایی رخ داده است");
+      setError(error.response?.data?.message || "خطایی رخ داده است");
     }
 
     setIsSubmitting(false);
