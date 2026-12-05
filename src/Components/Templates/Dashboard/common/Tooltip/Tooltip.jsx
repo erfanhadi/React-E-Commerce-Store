@@ -24,10 +24,10 @@ export default function Tooltip({
                 <TooltipPrimitive.Content
                     side={side}
                     sideOffset={5}
-                    className="z-50 rounded-md bg-gray-900 px-3 py-1.5 text-xs text-green-400 shadow-md animate-in fade-in duration-200"
+                    className="z-50 rounded-md bg-gray-900/75 px-3 py-1.5 text-xs text-green-500 shadow-md animate-in fade-in duration-200"
                 >
                     {content}
-                    <TooltipPrimitive.Arrow className="fill-gray-900" />
+                    <TooltipPrimitive.Arrow className="fill-gray-900/75" />
                 </TooltipPrimitive.Content>
             </TooltipPrimitive.Portal>
         </TooltipPrimitive.Root>
