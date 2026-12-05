@@ -93,6 +93,9 @@ const ProductDrawer = ({
           value={form.slug}
           onChange={(e) => setField("slug", e.target.value)}
         />
+        <p className="text-xs text-zinc-500">
+          شناسه باید انگلیسی نوشته شود و برای فاصله هم از (_) استفاده کنید
+        </p>
         {/* <ProductDrawerInput
           label="درصد تخفیف (%)"
           placeholder="مثال: 50"
