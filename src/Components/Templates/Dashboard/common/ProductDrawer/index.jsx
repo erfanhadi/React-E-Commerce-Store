@@ -15,6 +15,7 @@ const ProductDrawer = ({
   isOpen,
   onToggle,
   initialValues,
+  onProductCreated,
   mode = "CREATE",
 }) => {
   const { isLoading: categoriesIsLoading, categories } = useCategories();
@@ -60,6 +61,7 @@ const ProductDrawer = ({
       await createProduct(buildFormData());
       resetForm();
       toast.success("محصول با موفقیت ایجاد شد");
+      await onProductCreated();
       onToggle();
     } catch (error) {
       setError(error.response?.data?.message || "خطایی رخ داده است");

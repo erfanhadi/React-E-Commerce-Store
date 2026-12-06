@@ -32,6 +32,7 @@ export const useProducts = (limit = 10) => {
         pagination,
         page,
         setPage,
+        fetchProducts,
         isLoading,
         error,
     };

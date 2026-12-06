@@ -20,7 +20,7 @@ const ModeratorProductsTable = () => {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
 
-  const { products, pagination, page, setPage, isLoading, error } =
+  const { products, pagination, page, setPage, isLoading, error, fetchProducts } =
     useProducts();
 
   return (
@@ -154,7 +154,7 @@ const ModeratorProductsTable = () => {
       )}
 
       {isDrawerShow && (
-        <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />
+        <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} onProductCreated={fetchProducts} />
       )}
     </>
   );
